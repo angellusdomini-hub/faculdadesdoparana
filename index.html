@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada Acadêmica: Do Norte Pioneiro ao Diploma</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fonte personalizada para um visual mais limpo */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Classe CSS simples para esconder/mostrar as telas do jogo */
+        .game-screen {
+            display: none;
+        }
+        /* Estilo para a declaração de matrícula */
+        #matricula-declaracao {
+            border: 2px solid #22c55e; /* green-500 */
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18.2C19.3 11.8 29.5 10 40 10s20.7 1.8 29 8.2c8.3 6.4 15.2 15.6 20 27.8.8 2 1.2 4 1.2 6 0 2.2-.5 4.3-1.4 6.3-4.8 12.2-11.7 21.4-20 27.8-8.3 6.4-18.5 8.2-29 8.2s-20.7-1.8-29-8.2C11.8 88.2 5 79 0 66.8c-.8-2-1.2-4-1.2-6 0-2.2.5-4.3 1.4-6.3C5 40.8 11.8 31.6 20 25.2c-8.2-6.4-15.2-15.6-20-27.8.8-2 1.2-4 1.2-6 0-2.2-.5-4.3-1.4-6.3C-4.8 11.8-11.7 2.6-20-3.8 11.8-3.8 5 5.4 0 17.6c.8 2 1.2 4 1.2 6 0 2.2-.5 4.3-1.4 6.3z' fill='%23f0fdf4' fill-opacity='0.5' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        /* Estilos de Impressão */
+        @media print {
+            body * {
+                visibility: hidden; /* Esconde tudo por padrão */
+            }
+            #matricula-declaracao, #matricula-declaracao * {
+                visibility: visible; /* Mostra apenas a declaração e seus filhos */
+            }
+            #matricula-declaracao {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none;
+                box-shadow: none;
+                padding: 2rem;
+                background-image: none; /* Remove a imagem de fundo na impressão */
+            }
+            /* Esconde os botões na tela de resultado ao imprimir */
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen p-4 md:p-8">
+
+    <div id="game-container" class="max-w-4xl mx-auto bg-white p-6 md:p-10 rounded-2xl shadow-2xl">
+
+        <!-- Tela 1: Início -->
+        <div id="screen-start" class="game-screen text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-indigo-700 mb-4">Jornada Acadêmica 🎓</h1>
+            <h2 class="text-xl md:text-2xl font-semibold text-gray-700 mb-6">De Ribeirão do Pinhal ao Diploma!</h2>
+            <img src="https://placehold.co/600x300/6366f1/ffffff?text=Norte+Pioneiro+(PR)&font=inter" 
+                 alt="Ilustração do mapa do Norte Pioneiro do Paraná" 
+                 class="w-full max-w-md mx-auto rounded-lg shadow-md mb-8">
+            <p class="text-lg text-gray-600 mb-8">
+                Olá, estudante! Você está em <strong>Ribeirão do Pinhal</strong>, no coração do Norte Pioneiro. O Ensino Médio está quase no fim e uma grande jornada começa agora: a universidade.
+            </p>
+            <p class="text-lg text-gray-600 mb-8">
+                Sua localização é estratégica. Você está cercado por algumas das melhores universidades públicas do estado. Seu objetivo é explorar suas opções, descobrir sua vocação, passar no vestibular e conquistar sua matrícula!
+            </p>
+
+            <!-- NOVO CAMPO DE NOME -->
+            <div class="mb-10">
+                <label for="studentName" class="block text-xl font-medium text-gray-700 mb-3">Para começar, qual é o seu nome?</label>
+                <input type="text" id="studentName" class="w-full max-w-md mx-auto p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 text-lg" placeholder="Digite seu nome aqui">
+            </div>
+
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 mt-10">Fase 1: Escolha seu Destino</h3>
+            <p class="text-lg text-gray-600 mb-8">Para começar, escolha a universidade que você quer explorar primeiro:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button onclick="showDetails('uenp')" class="w-full bg-blue-600 text-white font-bold py-4 px-6 rounded-lg text-xl shadow-lg hover:bg-blue-700 transition duration-300">
+                    UENP
+                </button>
+                <button onclick="showDetails('utfpr')" class="w-full bg-green-600 text-white font-bold py-4 px-6 rounded-lg text-xl shadow-lg hover:bg-green-700 transition duration-300">
+                    UTFPR
+                </button>
+                <button onclick="showDetails('uel')" class="w-full bg-red-600 text-white font-bold py-4 px-6 rounded-lg text-xl shadow-lg hover:bg-red-700 transition duration-300">
+                    UEL
+                </button>
+                <button onclick="showDetails('uepg')" class="w-full bg-yellow-600 text-white font-bold py-4 px-6 rounded-lg text-xl shadow-lg hover:bg-yellow-700 transition duration-300">
+                    UEPG
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela 2: O Mapa (Universidades) -->
+        <!-- ESTA TELA SERÁ REMOVIDA/SUBSTITUÍDA -->
+        <div id="screen-map" class="game-screen">
+            <!-- CONTEÚDO REMOVIDO -->
+        </div>
+        
+        <!-- Tela 3: Como Ingressar -->
+        <!-- ESTA TELA SERÁ REMOVIDA/SUBSTITUÍDA -->
+        <div id="screen-apply" class="game-screen">
+            <!-- CONTEÚDO REMOVIDO -->
+        </div>
+        
+        <!-- Tela 4: Auxílios -->
+        <!-- ESTA TELA SERÁ REMOVIDA/SUBSTITUÍDA -->
+        <div id="screen-aid" class="game-screen">
+            <!-- CONTEÚDO REMOVIDO -->
+        </div>
+
+        <!-- NOVAS TELAS DE DETALHES DAS UNIVERSIDADES -->
+        
+        <!-- Tela Detalhes UENP -->
+        <div id="screen-details-uenp" class="game-screen">
+            <h2 class="text-3xl font-bold text-blue-800 mb-6">Explorando a UENP</h2>
+            <p class="text-lg text-gray-600 mb-8">Ótima escolha! A Universidade Estadual do Norte do Paraná é a sua "vizinha".</p>
+            
+            <div class="space-y-6">
+                <!-- Info -->
+                <div class="bg-blue-50 border border-blue-200 p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold text-blue-800 mb-3">Sobre a UENP</h3>
+                    <p class="text-gray-700 mt-2"><strong>📍 Campi Próximos:</strong> Cornélio Procópio, Bandeirantes, Jacarezinho.</p>
+                    <p class="text-gray-700 mt-2"><strong>💡 Destaques:</strong> É a opção mais próxima de Ribeirão do Pinhal! Forte em licenciaturas (História, Geografia, Pedagogia), Direito, Agronomia e Sistemas de Informação.</p>
+                </div>
+                <!-- Ingresso -->
+                <div class="bg-gray-50 p-6 rounded-lg border">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-3">🔑 Como Entrar?</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li><strong>Vestibular Próprio:</strong> A UENP tem seu vestibular tradicional, muito focado nos conteúdos do Ensino Médio.</li>
+                        <li><strong>ENEM / SiSU:</strong> Uma parte das vagas é destinada para a nota do ENEM através do SiSU.</li>
+                    </ul>
+                </div>
+                <!-- Auxílios -->
+                <div class="bg-gray-50 p-6 rounded-lg border">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-3">🎒 Como se manter? (Auxílios)</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li><strong>Bolsa Permanência:</strong> Auxílio em dinheiro para estudantes com vulnerabilidade socioeconômica.</li>
+                        <li><strong>Restaurante Universitário (RU):</strong> Refeições a preços muito baixos.</li>
+                        <li><strong>Bolsas Acadêmicas:</strong> Oportunidades de Iniciação Científica, Extensão e Monitoria.</li>
+                        <li>Procure o <strong>NAE (Núcleo de Apoio ao Estudante)</strong> após a matrícula!</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- BOTÕES ATUALIZADOS -->
+            <div class="flex flex-col-reverse md:flex-row gap-4 justify-center mt-8">
+                <button onclick="showScreen('screen-start')" class="w-full md:w-auto bg-gray-600 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-gray-700 transition duration-300">
+                    Voltar (Escolher Faculdade)
+                </button>
+                <button onclick="showScreen('screen-vocational-start')" class="w-full md:w-auto bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-indigo-700 transition duration-300">
+                    Próximo Passo
+                </button>
+            </div>
+        </div>
+        
+        <!-- Tela Detalhes UTFPR -->
+        <div id="screen-details-utfpr" class="game-screen">
+            <h2 class="text-3xl font-bold text-green-800 mb-6">Explorando a UTFPR</h2>
+            <p class="text-lg text-gray-600 mb-8">Excelente! A Universidade Tecnológica Federal do Paraná é focada em tecnologia e engenharia.</p>
+            
+            <div class="space-y-6">
+                <!-- Info -->
+                <div class="bg-green-50 border border-green-200 p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold text-green-800 mb-3">Sobre a UTFPR (Campus C. Procópio)</h3>
+                    <p class="text-gray-700 mt-2"><strong>📍 Campus Próximo:</strong> Cornélio Procópio.</p>
+                    <p class="text-gray-700 mt-2"><strong>💡 Destaques:</strong> Também muito próxima! Foco 100% em tecnologia e engenharia. Perfeita para quem ama exatas (Engenharia de Software, Engenharia Elétrica, Análise de Sistemas).</p>
+                </div>
+                <!-- Ingresso -->
+                <div class="bg-gray-50 p-6 rounded-lg border">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-3">🔑 Como Entrar?</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li><strong>ENEM / SiSU:</strong> Esta é a principal (e muitas vezes única) forma de entrada! A UTFPR, por ser federal, usa o SiSU como seu grande vestibular.</li>
+                    </ul>
+                    <p class="text-green-700 font-semibold mt-2">Dica: Capriche no ENEM se você quer a UTFPR!</p>
+                </div>
+                <!-- Auxílios -->
+                <div class="bg-gray-50 p-6 rounded-lg border">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-3">🎒 Como se manter? (Auxílios)</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li><strong>Auxílio Moradia:</strong> Ajuda de custo para estudantes de fora da cidade.</li>
+                        <li><strong>Auxílio Básico / Alimentação:</strong> Bolsas em dinheiro para ajudar nos custos.</li>
+                        <li><strong>Restaurante Universitário (RU):</strong> Refeições a preços subsidiados.</li>
+                        <li>Procure o <strong>NUAPE (Núcleo de Acompanhamento Psicopedagógico e Assistência Estudantil)</strong> após a matrícula!</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- BOTÕES ATUALIZADOS -->
+            <div class="flex flex-col-reverse md:flex-row gap-4 justify-center mt-8">
+                <button onclick="showScreen('screen-start')" class="w-full md:w-auto bg-gray-600 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-gray-700 transition duration-300">
+                    Voltar (Escolher Faculdade)
+                </button>
+                <button onclick="showScreen('screen-vocational-start')" class="w-full md:w-auto bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-indigo-700 transition duration-300">
+                    Próximo Passo
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela Detalhes UEL -->
+        <div id="screen-details-uel" class="game-screen">
+            <h2 class="text-3xl font-bold text-red-800 mb-6">Explorando a UEL</h2>
+            <p class="text-lg text-gray-600 mb-8">Que desafio! A Universidade Estadual de Londrina é uma das maiores e melhores do Brasil.</p>
+            
+            <div class="space-y-6">
+                <!-- Info -->
+                <div class="bg-red-50 border border-red-200 p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold text-red-800 mb-3">Sobre a UEL</h3>
+                    <p class="text-gray-700 mt-2"><strong>📍 Onde fica:</strong> Londrina (Polo regional).</p>
+                    <p class="text-gray-700 mt-2"><strong>💡 Destaques:</strong> Universidade "completa". Tem Hospital Universitário (HU) e cursos de alta concorrência (Medicina, Design de Moda, Comunicação) e todos os tipos de licenciatura e engenharia.</p>
+                </div>
+                <!-- Ingresso -->
+                <div class="bg-gray-50 p-6 rounded-lg border">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-3">🔑 Como Entrar?</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li><strong>Vestibular Próprio:</strong> É a principal forma de entrada. Um vestibular muito concorrido e famoso.</li>
+                        <li><strong>ENEM / SiSU:</strong> Uma parte das vagas é destinada para a nota do ENEM.</li>
+                        <li><strong>PSS (Processo Seletivo Seriado):</strong> Você faz provas ao final do 1º, 2º e 3º ano do Ensino Médio.</li>
+                    </ul>
+                </div>
+                <!-- Auxílios -->
+                <div class="bg-gray-50 p-6 rounded-lg border">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-3">🎒 Como se manter? (Auxílios)</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li><strong>Moradia Estudantil:</strong> A UEL possui moradia (prédios/apartamentos) para estudantes de baixa renda.</li>
+                        <li><strong>Bolsa Permanência:</strong> Auxílio financeiro mensal.</li>
+                        <li><strong>Restaurante Universitário (RU):</strong> O maior e mais famoso da região, com comida de qualidade a preço baixo.</li>
+                        <li>Procure o <strong>SEBEC (Serviço de Bem-Estar à Comunidade)</strong> após a matrícula!</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- BOTÕES ATUALIZADOS -->
+            <div class="flex flex-col-reverse md:flex-row gap-4 justify-center mt-8">
+                <button onclick="showScreen('screen-start')" class="w-full md:w-auto bg-gray-600 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-gray-700 transition duration-300">
+                    Voltar (Escolher Faculdade)
+                </button>
+                <button onclick="showScreen('screen-vocational-start')" class="w-full md:w-auto bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-indigo-700 transition duration-300">
+                    Próximo Passo
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela Detalhes UEPG -->
+        <div id="screen-details-uepg" class="game-screen">
+            <h2 class="text-3xl font-bold text-yellow-800 mb-6">Explorando a UEPG</h2>
+            <p class="text-lg text-gray-600 mb-8">Uma jornada e tanto! A Universidade Estadual de Ponta Grossa fica nos Campos Gerais e é excelente.</p>
+            
+            <div class="space-y-6">
+                <!-- Info -->
+                <div class="bg-yellow-50 border border-yellow-200 p-6 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold text-yellow-800 mb-3">Sobre a UEPG</h3>
+                    <p class="text-gray-700 mt-2"><strong>📍 Onde fica:</strong> Ponta Grossa (Campos Gerais).</p>
+                    <p class="text-gray-700 mt-2"><strong>💡 Destaques:</strong> Fica um pouco mais longe, mas é outra universidade completa e de grande prestígio. Muito forte em Odontologia, Jornalismo, Farmácia e Agronomia.</p>
+                </div>
+                <!-- Ingresso -->
+                <div class="bg-gray-50 p-6 rounded-lg border">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-3">🔑 Como Entrar?</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li><strong>Vestibular Próprio:</strong> A UEPG tem um vestibular de verão e um de inverno, muito tradicionais.</li>
+                        <li><strong>ENEM / SiSU:</strong> Também reserva vagas para a nota do ENEM.</li>
+                        <li><strong>PSS (Processo Seletivo Seriado):</strong> Assim como a UEL, tem provas ao final de cada ano do Ensino Médio.</li>
+                    </ul>
+                </div>
+                <!-- Auxílios -->
+                <div class="bg-gray-50 p-6 rounded-lg border">
+                    <h3 class="text-xl font-bold text-indigo-600 mb-3">🎒 Como se manter? (Auxílios)</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li><strong>Moradia Estudantil (Casa do Estudante):</strong> Oferece vagas em moradia própria.</li>
+                        <li><strong>Bolsa Permanência:</strong> Auxílio financeiro para despesas.</li>
+                        <li><strong>Restaurante Universitário (RU):</strong> Alimentação de baixo custo.</li>
+                        <li>Procure a <strong>PRAE (Pró-Reitoria de Assuntos Estudantis)</strong> após a matrícula!</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- BOTÕES ATUALIZADOS -->
+            <div class="flex flex-col-reverse md:flex-row gap-4 justify-center mt-8">
+                <button onclick="showScreen('screen-start')" class="w-full md:w-auto bg-gray-600 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-gray-700 transition duration-300">
+                    Voltar (Escolher Faculdade)
+                </button>
+                <button onclick="showScreen('screen-vocational-start')" class="w-full md:w-auto bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-indigo-700 transition duration-300">
+                    Próximo Passo
+                </button>
+            </div>
+        </div>
+        
+        <!-- Tela 5: Início Teste Vocacional -->
+        <div id="screen-vocational-start" class="game-screen text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Fase 4: Descobrindo sua Vocação</h2>
+            <p class="text-lg text-gray-600 mb-8">Vamos fazer um rápido teste vocacional para ver qual área mais combina com você. Não há resposta errada, apenas escolha a que mais te agrada em cada situação.</p>
+            
+            <!-- Botões de Ação -->
+            <div class="flex flex-col-reverse md:flex-row gap-4 justify-center">
+                <button onclick="showScreen('screen-start')" class="w-full md:w-auto bg-gray-600 text-white font-bold py-3 px-6 rounded-lg text-xl shadow-lg hover:bg-gray-700 transition duration-300">
+                    Voltar (Escolher Faculdade)
+                </button>
+                <button onclick="showScreen('screen-vocational-q1')" class="w-full md:w-auto bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg text-xl shadow-lg hover:bg-indigo-700 transition duration-300">
+                    Começar Teste Vocacional
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela 6: Teste Vocacional Q1 -->
+        <div id="screen-vocational-q1" class="game-screen voc-question">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Pergunta 1 de 5</h3>
+            <p class="text-xl text-gray-700 mb-8">No meu tempo livre, eu prefiro...</p>
+            <div class="space-y-4">
+                <button onclick="handleVocTest('humanas', 'screen-vocational-q2')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-blue-100 border border-gray-200 transition">
+                    📖 Ler e interpretar textos, entender a sociedade, assistir a um documentário histórico.
+                </button>
+                <button onclick="handleVocTest('exatas', 'screen-vocational-q2')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-green-100 border border-gray-200 transition">
+                    💻 Resolver problemas com números e lógica, montar/desmontar coisas, criar um programa.
+                </button>
+                <button onclick="handleVocTest('biologicas', 'screen-vocational-q2')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-yellow-100 border border-gray-200 transition">
+                    🌿 Entender como o corpo humano funciona, cuidar de plantas/animais, fazer uma trilha.
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela 7: Teste Vocacional Q2 -->
+        <div id="screen-vocational-q2" class="game-screen voc-question">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Pergunta 2 de 5</h3>
+            <p class="text-xl text-gray-700 mb-8">Se eu tivesse que escolher um projeto para a feira de ciências, seria sobre...</p>
+            <div class="space-y-4">
+                <button onclick="handleVocTest('humanas', 'screen-vocational-q3')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-blue-100 border border-gray-200 transition">
+                    🏛️ O impacto das redes sociais nas eleições ou a história da minha cidade.
+                </button>
+                <button onclick="handleVocTest('exatas', 'screen-vocational-q3')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-green-100 border border-gray-200 transition">
+                    🤖 A criação de um pequeno robô seguidor de linha ou um app para organizar tarefas.
+                </button>
+                <button onclick="handleVocTest('biologicas', 'screen-vocational-q3')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-yellow-100 border border-gray-200 transition">
+                    🔬 A análise da qualidade da água do rio local ou os efeitos da cafeína no corpo.
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela 8: Teste Vocacional Q3 -->
+        <div id="screen-vocational-q3" class="game-screen voc-question">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Pergunta 3 de 5</h3>
+            <p class="text-xl text-gray-700 mb-8">Qual conjunto de matérias escolares te atrai mais?</p>
+            <div class="space-y-4">
+                <button onclick="handleVocTest('humanas', 'screen-vocational-q4')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-blue-100 border border-gray-200 transition">
+                    Geografia, História, Português, Filosofia.
+                </button>
+                <button onclick="handleVocTest('exatas', 'screen-vocational-q4')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-green-100 border border-gray-200 transition">
+                    Matemática, Física, Química (aplicada).
+                </button>
+                <button onclick="handleVocTest('biologicas', 'screen-vocational-q4')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-yellow-100 border border-gray-200 transition">
+                    Biologia, Química (orgânica), Educação Física.
+                </button>
+            </div>
+        </div>
+        
+        <!-- Tela 9: Teste Vocacional Q4 -->
+        <div id="screen-vocational-q4" class="game-screen voc-question">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Pergunta 4 de 5</h3>
+            <p class="text-xl text-gray-700 mb-8">Eu me vejo trabalhando melhor...</p>
+            <div class="space-y-4">
+                <button onclick="handleVocTest('humanas', 'screen-vocational-q5')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-blue-100 border border-gray-200 transition">
+                    🗣️ Com pessoas, em debates, lendo, escrevendo ou ensinando.
+                </button>
+                <button onclick="handleVocTest('exatas', 'screen-vocational-q5')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-green-100 border border-gray-200 transition">
+                    🧮 Com planilhas, códigos, projetos, máquinas e cálculos precisos.
+                </button>
+                <button onclick="handleVocTest('biologicas', 'screen-vocational-q5')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-yellow-100 border border-gray-200 transition">
+                    ❤️ Em um laboratório, hospital, ou ao ar livre, cuidando de seres vivos e do meio ambiente.
+                </button>
+            </div>
+        </div>
+        
+        <!-- Tela 10: Teste Vocacional Q5 -->
+        <div id="screen-vocational-q5" class="game-screen voc-question">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Pergunta 5 de 5</h3>
+            <p class="text-xl text-gray-700 mb-8">O que te dá mais satisfação?</p>
+            <div class="space-y-4">
+                <button onclick="calculateVocResult('humanas')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-blue-100 border border-gray-200 transition">
+                    Defender um ponto de vista com bons argumentos.
+                </button>
+                <button onclick="calculateVocResult('exatas')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-green-100 border border-gray-200 transition">
+                    Encontrar o erro em um código ou a resposta de um desafio de lógica.
+                </button>
+                <button onclick="calculateVocResult('biologicas')" class="w-full text-left p-4 bg-gray-100 rounded-lg hover:bg-yellow-100 border border-gray-200 transition">
+                    Ajudar a curar alguém ou ver uma plantação crescer saudável.
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela 11: Resultado Vocacional e Cursos -->
+        <div id="screen-vocational-result" class="game-screen">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Resultado do Teste Vocacional</h2>
+            <div id="voc-result-content" class="text-lg text-gray-700">
+                <!-- O resultado será injetado aqui pelo JavaScript -->
+            </div>
+            
+            <hr class="my-8 border-gray-300">
+            
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Fase 5: O que você vai ser?</h3>
+            <p class="text-lg text-gray-600 mb-6">Baseado no seu perfil, veja alguns cursos que podem te interessar nas universidades da região. (Seu resultado está destacado).</p>
+            
+            <div class="space-y-6">
+                <!-- Cursos Humanas -->
+                <div id="cursos-humanas" class="p-4 rounded-lg border-2 border-transparent">
+                    <h4 class="text-2xl font-bold text-blue-700 mb-3">Perfil: 🧠 Humanas</h4>
+                    <p class="text-gray-700">Cursos para quem gosta de ler, escrever, entender a sociedade e a história.</p>
+                    <ul class="list-disc list-inside mt-3 text-gray-700">
+                        <li><strong>UENP:</strong> Direito, História, Pedagogia, Geografia, Letras.</li>
+                        <li><strong>UEL:</strong> Direito, Relações Internacionais, Jornalismo, Ciências Sociais, Design Gráfico.</li>
+                        <li><strong>UEPG:</strong> Direito, Jornalismo, História, Serviço Social.</li>
+                    </ul>
+                </div>
+                
+                <!-- Cursos Exatas -->
+                <div id="cursos-exatas" class="p-4 rounded-lg border-2 border-transparent">
+                    <h4 class="text-2xl font-bold text-green-700 mb-3">Perfil: ⚙️ Exatas</h4>
+                    <p class="text-gray-700">Cursos para quem ama lógica, matemática, tecnologia e inovação.</p>
+                    <ul class="list-disc list-inside mt-3 text-gray-700">
+                        <li><strong>UTFPR-CP:</strong> Engenharia de Software, Engenharia Elétrica, Engenharia Mecânica, Análise e Desenvolvimento de Sistemas.</li>
+                        <li><strong>UENP:</strong> Ciência da Computação, Sistemas de Informação.</li>
+                        <li><strong>UEL:</strong> Todas as Engenharias, Ciência da Computação, Física, Matemática.</li>
+                        <li><strong>UEPG:</strong> Engenharia Civil, Engenharia de Software, Física.</li>
+                    </ul>
+                </div>
+                
+                <!-- Cursos Biológicas -->
+                <div id="cursos-biologicas" class="p-4 rounded-lg border-2 border-transparent">
+                    <h4 class="text-2xl font-bold text-yellow-700 mb-3">Perfil: 🧬 Biológicas</h4>
+                    <p class="text-gray-700">Cursos para quem se interessa pela vida, saúde e meio ambiente.</p>
+                    <ul class="list-disc list-inside mt-3 text-gray-700">
+                        <li><strong>UENP:</strong> Agronomia, Enfermagem, Educação Física, Ciências Biológicas.</li>
+                        <li><strong>UEL:</strong> Medicina, Odontologia, Farmácia, Agronomia, Zootecnia, Fisioterapia.</li>
+                        <li><strong>UEPG:</strong> Odontologia, Medicina, Farmácia, Agronomia, Educação Física.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <button onclick="showScreen('screen-quiz-start')" class="w-full mt-8 bg-gray-700 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-gray-800 transition duration-300">
+                Estou pronto! (Desafio Final)
+            </button>
+        </div>
+
+        <!-- Tela 12: Início Quiz -->
+        <div id="screen-quiz-start" class="game-screen text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Fase 6: O Desafio Final</h2>
+            <p class="text-lg text-gray-600 mb-8">Você explorou o mapa, descobriu as chaves, arrumou sua bolsa e escolheu seu perfil. Agora, prove seu conhecimento em um mini-vestibular!</p>
+            <p class="text-xl font-semibold text-red-600 mb-8">
+                Instruções: Você precisa acertar <strong>7 das 10 questões</strong> (70%) para ser aprovado e receber sua declaração de matrícula.
+            </p>
+            <button onclick="showScreen('screen-quiz-form')" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg text-xl shadow-lg hover:bg-indigo-700 transition duration-300">
+                Começar o Mini-Vestibular!
+            </button>
+        </div>
+        
+        <!-- Tela 13: Quiz Formulário -->
+        <div id="screen-quiz-form" class="game-screen">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Mini-Vestibular 📝</h2>
+            <form id="quiz-form" class="space-y-8">
+                
+                <!-- Q1: Matemática -->
+                <div class="bg-gray-50 p-6 rounded-lg border shadow-sm">
+                    <p class="text-lg font-semibold mb-4">1. (Matemática) Um produto que custava R$ 120,00 sofreu um aumento de 25%. Qual o novo preço do produto?</p>
+                    <div class="space-y-2">
+                        <div><input type="radio" name="q1" value="wrong" id="q1a"> <label for="q1a">A) R$ 145,00</label></div>
+                        <div><input type="radio" name="q1" value="correct" id="q1b"> <label for="q1b">B) R$ 150,00</label></div>
+                        <div><input type="radio" name="q1" value="wrong" id="q1c"> <label for="q1c">C) R$ 155,00</label></div>
+                        <div><input type="radio" name="q1" value="wrong" id="q1d"> <label for="q1d">D) R$ 130,00</label></div>
+                    </div>
+                </div>
+
+                <!-- Q2: Português/Literatura -->
+                <div class="bg-gray-50 p-6 rounded-lg border shadow-sm">
+                    <p class="text-lg font-semibold mb-4">2. (Literatura) Qual das seguintes obras é considerada o marco inicial do Romantismo no Brasil, publicada em 1836?</p>
+                    <div class="space-y-2">
+                        <div><input type="radio" name="q2" value="wrong" id="q2a"> <label for="q2a">A) O Guarani (José de Alencar)</label></div>
+                        <div><input type="radio" name="q2" value="wrong" id="q2b"> <label for="q2b">B) Memórias Póstumas de Brás Cubas (Machado de Assis)</label></div>
+                        <div><input type="radio" name="q2" value="correct" id="q2c"> <label for="q2c">C) Suspiros Poéticos e Saudades (Gonçalves de Magalhães)</label></div>
+                        <div><input type="radio" name="q2" value="wrong" id="q2d"> <label for="q2d">D) Macunaíma (Mário de Andrade)</label></div>
+                    </div>
+                </div>
+                
+                <!-- Q3: História -->
+                <div class="bg-gray-50 p-6 rounded-lg border shadow-sm">
+                    <p class="text-lg font-semibold mb-4">3. (História) A Revolução Francesa (1789) foi um divisor de águas. Qual era o principal lema dos revolucionários?</p>
+                    <div class="space-y-2">
+                        <div><input type="radio" name="q3" value="wrong" id="q3a"> <label for="q3a">A) "Paz, Pão e Terra"</label></div>
+                        <div><input type="radio" name="q3" value="wrong" id="q3b"> <label for="q3b">B) "Deus, Pátria e Família"</label></div>
+                        <div><input type="radio" name="q3" value="correct" id="q3c"> <label for="q3c">C) "Liberdade, Igualdade e Fraternidade"</label></div>
+                        <div><input type="radio" name="q3" value="wrong" id="q3d"> <label for="q3d">D) "O Rei é a Lei"</label></div>
+                    </div>
+                </div>
+                
+                <!-- Q4: Geografia -->
+                <div class="bg-gray-50 p-6 rounded-lg border shadow-sm">
+                    <p class="text-lg font-semibold mb-4">4. (Geografia) O Paraná, estado onde fica Ribeirão do Pinhal, faz fronteira com quais países?</p>
+                    <div class="space-y-2">
+                        <div><input type="radio" name="q4" value="wrong" id="q4a"> <label for="q4a">A) Argentina e Uruguai</label></div>
+                        <div><input type="radio" name="q4" value="wrong" id="q4b"> <label for="q4b">B) Paraguai e Bolívia</label></div>
+                        <div><input type="radio" name="q4" value="wrong" id="q4c"> <label for="q4c">C) Bolívia e Chile</label></div>
+                        <div><input type="radio" name="q4" value="correct" id="q4d"> <label for="q4d">D) Argentina e Paraguai</label></div>
+                    </div>
+                </div>
+                
+                <!-- Q5: Biologia -->
+                <div class="bg-gray-50 p-6 rounded-lg border shadow-sm">
+                    <p class="text-lg font-semibold mb-4">5. (Biologia) Qual organela celular é responsável pela respiração celular e produção de energia (ATP)?</p>
+                    <div class="space-y-2">
+                        <div><input type="radio" name="q5" value="wrong" id="q5a"> <label for="q5a">A) Ribossomo</label></div>
+                        <div><input type="radio" name="q5" value="wrong" id="q5b"> <label for="q5b">B) Lisossomo</label></div>
+                        <div><input type="radio" name="q5" value="correct" id="q5c"> <label for="q5c">C) Mitocôndria</label></div>
+                        <div><input type="radio" name="q5" value="wrong" id="q5d"> <label for="q5d">D) Complexo de Golgi</label></div>
+                    </div>
+                </div>
+                
+                <!-- Q6: Química -->
+                <div class="bg-gray-50 p-6 rounded-lg border shadow-sm">
+                    <p class="text-lg font-semibold mb-4">6. (Química) Na tabela periódica, elementos do mesmo Grupo (coluna) possuem características químicas semelhantes porque eles têm:</p>
+                    <div class="space-y-2">
+                        <div><input type="radio" name="q6" value="wrong" id="q6a"> <label for="q6a">A) O mesmo número de prótons.</label></div>
+                        <div><input type="radio" name="q6" value="wrong" id="q6b"> <label for="q6b">B) A mesma massa atômica.</label></div>
+                        <div><input type="radio" name="q6" value="wrong" id="q6c"> <label for="q6c">C) O mesmo número de camadas eletrônicas.</label></div>
+                        <div><input type="radio" name="q6" value="correct" id="q6d"> <label for="q6d">D) O mesmo número de elétrons na camada de valência.</label></div>
+                    </div>
+                </div>
+                
+                <!-- Q7: Física -->
+                <div class="bg-gray-50 p-6 rounded-lg border shadow-sm">
+                    <p class="text-lg font-semibold mb-4">7. (Física) Qual Lei de Newton afirma que "a toda ação corresponde uma reação de igual intensidade e sentido oposto"?</p>
+                    <div class="space-y-2">
+                        <div><input type="radio" name="q7" value="correct" id="q7a"> <label for="q7a">A) Terceira Lei de Newton (Ação e Reação)</label></div>
+                        <div><input type="radio" name="q7" value="wrong" id="q7b"> <label for="q7b">B) Primeira Lei de Newton (Inércia)</label></div>
+                        <div><input type="radio" name="q7" value="wrong" id="q7c"> <label for="q7c">C) Segunda Lei de Newton (F=ma)</label></div>
+                        <div><input type="radio" name="q7" value="wrong" id="q7d"> <label for="q7d">D) Lei da Gravitação Universal</label></div>
+                    </div>
+                </div>
+
+                <!-- Q8: Artes -->
+                <div class="bg-gray-50 p-6 rounded-lg border shadow-sm">
+                    <p class="text-lg font-semibold mb-4">8. (Artes) O Cubismo, movimento artístico iniciado por Pablo Picasso e Georges Braque, é caracterizado principalmente por:</p>
+                    <div class="space-y-2">
+                        <div><input type="radio" name="q8" value="wrong" id="q8a"> <label for="q8a">A) Uso de cores vibrantes e temas oníricos (sonhos).</label></div>
+                        <div><input type="radio" name="q8" value="correct" id="q8b"> <label for="q8b">B) Fragmentação das formas e representação de múltiplos pontos de vista simultaneamente.</label></div>
+                        <div><input type="radio" name="q8" value="wrong" id="q8c"> <label for="q8c">C) Retratar a realidade de forma fiel, como uma fotografia.</label></div>
+                        <div><input type="radio" name="q8" value="wrong" id="q8d"> <label for="q8d">D) Foco total na luz e no movimento, com pinceladas rápidas.</label></div>
+                    </div>
+                </div>
+
+                <!-- Q9: Filosofia -->
+                <div class="bg-gray-50 p-6 rounded-lg border shadow-sm">
+                    <p class="text-lg font-semibold mb-4">9. (Filosofia) A famosa frase "Penso, logo existo" (Cogito, ergo sum) é a base do pensamento de qual filósofo?</p>
+                    <div class="space-y-2">
+                        <div><input type="radio" name="q9" value="correct" id="q9a"> <label for="q9a">A) René Descartes</label></div>
+                        <div><input type="radio" name="q9" value="wrong" id="q9b"> <label for="q9b">B) Aristóteles</label></div>
+                        <div><input type="radio" name="q9" value="wrong" id="q9c"> <label for="q9c">C) Platão</label></div>
+                        <div><input type="radio" name="q9" value="wrong" id="q9d"> <label for="q9d">D) Friedrich Nietzsche</label></div>
+                    </div>
+                </div>
+                
+                <!-- Q10: Inglês -->
+                <div class="bg-gray-50 p-6 rounded-lg border shadow-sm">
+                    <p class="text-lg font-semibold mb-4">10. (Inglês) Choose the correct preposition to complete the sentence: "I am very interested ___ learning more about this university."</p>
+                    <div class="space-y-2">
+                        <div><input type="radio" name="q10" value="wrong" id="q10a"> <label for="q10a">A) for</label></div>
+                        <div><input type="radio" name="q10" value="wrong" id="q10b"> <label for="q10b">B) about</label></div>
+                        <div><input type="radio" name="q10" value="wrong" id="q10c"> <label for="q10c">C) on</label></div>
+                        <div><input type="radio" name="q10" value="correct" id="q10d"> <label for="q10d">D) in</label></div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="calculateQuizResult()" class="w-full mt-8 bg-green-600 text-white font-bold py-3 px-6 rounded-lg text-xl shadow-lg hover:bg-green-700 transition duration-300">
+                    Corrigir minha Prova!
+                </button>
+            </form>
+        </div>
+
+        <!-- Tela 14: Resultado - Aprovado -->
+        <div id="screen-result-pass" class="game-screen text-center">
+            <h2 class="text-4xl font-bold text-green-600 mb-6">🎉 APROVADO! 🎉</h2>
+            <p class="text-xl text-gray-700 mb-8">Parabéns! Você acertou <strong id="pass-score" class="text-green-600"></strong> de 10 questões e conquistou sua vaga!</p>
+            
+            <div id="matricula-declaracao" class="p-6 md:p-8 rounded-lg shadow-inner text-left my-8">
+                <h3 class="text-2xl font-bold text-gray-800 text-center mb-6">DECLARAÇÃO DE MATRÍCULA</h3>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    A Reitoria da <strong>Universidade dos Sonhos Públicos</strong> tem a honra de declarar que o(a) estudante <strong id="student-name-placeholder" class="text-indigo-700">Estudante</strong>, concluinte da "Jornada Acadêmica: De Ribeirão do Pinhal ao Diploma", está <strong>APROVADO(A)</strong>.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed mt-4">
+                    Após demonstrar conhecimento, estratégia e resiliência, o(a) estudante está apto(a) a ingressar no Ensino Superior.
+                </p>
+                <p class="text-2xl font-bold text-indigo-700 text-center mt-8">
+                    Seja bem-vindo(a), Calouro(a)!
+                </p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center no-print">
+                <button onclick="printDeclaration()" class="w-full md:w-auto mt-4 bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-indigo-700 transition duration-300">
+                    Imprimir Declaração
+                </button>
+                <button onclick="window.location.reload()" class="w-full md:w-auto mt-4 bg-gray-700 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-gray-800 transition duration-300">
+                    Jogar Novamente
+                </button>
+            </div>
+        </div>
+
+        <!-- Tela 15: Resultado - Reprovado -->
+        <div id="screen-result-fail" class="game-screen text-center">
+            <h2 class="text-4xl font-bold text-red-600 mb-6">Quase lá...</h2>
+            <p class="text-xl text-gray-700 mb-8">
+                Você acertou <strong id="fail-score" class="text-red-600"></strong> de 10 questões.
+            </p>
+            <p class="text-lg text-gray-600 mb-8">
+                Você precisa acertar 7 ou mais para ser aprovado. Não desanime! O estudo é um processo contínuo. Revise seus pontos fracos e tente novamente.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <button onclick="showScreen('screen-quiz-start')" class="w-full md:w-auto bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-indigo-700 transition duration-300">
+                    Tentar o Quiz Novamente
+                </button>
+                <button onclick="window.location.reload()" class="w-full md:w-auto bg-gray-700 text-white font-bold py-3 px-6 rounded-lg text-lg shadow-lg hover:bg-gray-800 transition duration-300">
+                    Reiniciar a Jornada
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Estado do jogo
+        const state = {
+            studentName: "", // NOVO: Para guardar o nome
+            vocScores: {
+                humanas: 0,
+                exatas: 0,
+                biologicas: 0
+            }
+        };
+
+        // Função para mostrar a tela correta
+        function showScreen(screenId) {
+            // Esconde todas as telas
+            document.querySelectorAll('.game-screen').forEach(screen => {
+                screen.style.display = 'none';
+            });
+            // Mostra a tela desejada
+            const activeScreen = document.getElementById(screenId);
+            if (activeScreen) {
+                activeScreen.style.display = 'block';
+            }
+            // Rola a página para o topo
+            window.scrollTo(0, 0);
+        }
+
+        // NOVO: Função para mostrar tela de detalhes da faculdade
+        function showDetails(university) {
+            // NOVO: Pega o nome do estudante
+            const nameInput = document.getElementById('studentName');
+            state.studentName = nameInput.value.trim() || "Estudante"; // Default "Estudante" se vazio
+
+            // Reseta o teste vocacional
+            state.vocScores = { humanas: 0, exatas: 0, biologicas: 0 };
+            // Reseta o quiz
+            document.getElementById('quiz-form').reset();
+            
+            showScreen('screen-details-' + university);
+        }
+
+        // Função para o teste vocacional
+        function handleVocTest(area, nextScreen) {
+            state.vocScores[area]++;
+            console.log(state.vocScores); // Para debug
+            showScreen(nextScreen);
+        }
+
+        // Função para calcular o resultado vocacional
+        function calculateVocResult(lastChoice) {
+            // Adiciona a última escolha
+            state.vocScores[lastChoice]++;
+            console.log('Final Scores:', state.vocScores);
+            
+            const scores = state.vocScores;
+            const maxScore = Math.max(scores.humanas, scores.exatas, scores.biologicas);
+            
+            let resultArea = '';
+            let ties = [];
+            
+            if (scores.humanas === maxScore) ties.push('humanas');
+            if (scores.exatas === maxScore) ties.push('exatas');
+            if (scores.biologicas === maxScore) ties.push('biologicas');
+
+            const resultContainer = document.getElementById('voc-result-content');
+            
+            // Limpa destaques anteriores
+            document.getElementById('cursos-humanas').classList.remove('border-blue-500', 'bg-blue-50');
+            document.getElementById('cursos-exatas').classList.remove('border-green-500', 'bg-green-50');
+            document.getElementById('cursos-biologicas').classList.remove('border-yellow-500', 'bg-yellow-50');
+            
+            if (ties.length > 1) {
+                // Empate
+                resultArea = "Seu perfil é <strong>Misto!</strong>";
+                let areasPT = ties.map(t => {
+                    if (t === 'humanas') return 'Humanas';
+                    if (t === 'exatas') return 'Exatas';
+                    return 'Biológicas';
+                }).join(' e ');
+                
+                resultContainer.innerHTML = `<p class="text-xl mb-4">${resultArea}</p> <p>Você tem interesse forte em ${areasPT}. Isso é ótimo! Muitos cursos modernos misturam essas áreas (como Bioinformática, que mistura Biológicas e Exatas).</p>`;
+                
+                // Destaca todas as áreas empatadas
+                ties.forEach(area => {
+                    document.getElementById(`cursos-${area}`).classList.add(`border-${getAreaColor(area)}-500`, `bg-${getAreaColor(area)}-50`);
+                });
+                
+            } else {
+                // Resultado único
+                resultArea = ties[0];
+                let areaPT = '';
+                let color = '';
+                
+                if (resultArea === 'humanas') {
+                    areaPT = 'Humanas';
+                    color = 'blue';
+                } else if (resultArea === 'exatas') {
+                    areaPT = 'Exatas';
+                    color = 'green';
+                } else {
+                    areaPT = 'Biológicas';
+                    color = 'yellow';
+                }
+                
+                resultContainer.innerHTML = `<p class="text-xl mb-4">Seu perfil principal é <strong>${areaPT}</strong>!</p> <p>Você parece se interessar mais por temas, problemas e atividades relacionadas a esta grande área. Veja os cursos sugeridos abaixo!</p>`;
+                
+                // Destaca a área vencedora
+                document.getElementById(`cursos-${resultArea}`).classList.add(`border-${color}-500`, `bg-${color}-50`);
+            }
+            
+            showScreen('screen-vocational-result');
+        }
+
+        function getAreaColor(area) {
+            if (area === 'humanas') return 'blue';
+            if (area === 'exatas') return 'green';
+            return 'yellow';
+        }
+
+        // NOVO: Função para imprimir a declaração
+        function printDeclaration() {
+            window.print();
+        }
+
+        // Função para calcular o resultado do quiz
+        function calculateQuizResult() {
+            let score = 0;
+            const totalQuestions = 10; // Atualizado de 7 para 10
+            const form = document.getElementById('quiz-form');
+            
+            const answers = {
+                q1: 'correct', // B
+                q2: 'correct', // C
+                q3: 'correct', // C
+                q4: 'correct', // D
+                q5: 'correct', // C
+                q6: 'correct', // D
+                q7: 'correct',  // A
+                q8: 'correct',  // B
+                q9: 'correct',  // A
+                q10: 'correct' // D
+            };
+            
+            // Correção manual para garantir
+            score = 0;
+            if (form.q1.value === 'correct') score++;
+            if (form.q2.value === 'correct') score++;
+            if (form.q3.value === 'correct') score++;
+            if (form.q4.value === 'correct') score++;
+            if (form.q5.value === 'correct') score++;
+            if (form.q6.value === 'correct') score++;
+            if (form.q7.value === 'correct') score++;
+            if (form.q8.value === 'correct') score++;
+            if (form.q9.value === 'correct') score++;
+            if (form.q10.value === 'correct') score++;
+
+            const requiredScore = 7; // Atualizado de 5 para 7 (70% de 10)
+            
+            if (score >= requiredScore) {
+                document.getElementById('pass-score').innerText = score;
+                // NOVO: Coloca o nome do estudante no certificado
+                document.getElementById('student-name-placeholder').innerText = state.studentName;
+                showScreen('screen-result-pass');
+            } else {
+                document.getElementById('fail-score').innerText = score;
+                showScreen('screen-result-fail');
+            }
+        }
+ 
+        // Inicia o jogo na primeira tela
+        window.addEventListener('DOMContentLoaded', () => {
+            // Limpa as telas que não serão mais usadas no início
+            document.getElementById('screen-map').innerHTML = '';
+            document.getElementById('screen-apply').innerHTML = '';
+            document.getElementById('screen-aid').innerHTML = '';
+            
+            showScreen('screen-start');
+        });
+    </script>
+</body>
+</html>
+
+
+
